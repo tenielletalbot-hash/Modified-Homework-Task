@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="brand"><span class="logo">÷</span><span id="hdrTitle">Homework</span></span>
+</header>
+
+<main class="wrap" id="main" style="max-width:920px">
+  <div id="loading" class="card"><p class="muted" style="margin:0">Loading your homework…</p></div>
+  <div id="error" class="notice bad hidden"></div>
+
+  <section id="intro" class="card hidden">
+    <h1 id="title"></h1>
+    <p id="instr" class="muted"></p>
+    <div class="row" id="signin">
+      <div class="field" style="max-width:260px"><label for="code">Your student code</label>
+        <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. K7QF-2M8" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.06em;text-transform:uppercase"></div>
+      <div class="field" style="flex:0"><button id="codeBtn" class="btn">Check code</button></div>
+    </div>
+    <p id="codeStatus" class="small" style="margin:.2rem 0 .6rem"></p>
+    <p class="small muted" style="margin:0">Use the code on the slip from your teacher, not your name. Type your answers into the boxes on the worksheet. Fractions like 3/4 are fine.</p>
+  </section>
+
+  <section id="resultCard" class="card hidden" aria-live="polite"></section>
+
+  <div id="pages" class="pages" style="margin-top:2rem"></div>
+</main>
+
+<div id="bar" class="submitbar hidden">
+  <div class="progress">
+    <span id="progText" class="small"></span>
+    <div class="track"><div id="progFill" class="fill"></div></div>
+  </div>
+  <button id="submit" class="btn primary">Submit homework</button>
+</div>
+
+<script type="module" src="js/student.js"></script>
+</body>
+</html>

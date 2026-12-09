@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Homework</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">÷</span>PDF Homework</a>
+  <nav><a href="builder.html">Create task</a><a href="students.html">Class lists</a><a href="results.html">Results</a></nav>
+</header>
+<main class="wrap" id="main">
+  <section class="hero">
+    <h1 style="font-size:2rem">Turn any maths worksheet PDF into online homework</h1>
+    <p>Place answer boxes on your PDF, share one link with the class, and get every answer back in a Google Sheet, marked automatically, with a breakdown by question and skill.</p>
+    <div class="row" style="margin-top:1rem">
+      <a class="btn primary" href="builder.html">Create a homework task</a>
+      <a class="btn" href="results.html">View results</a>
+    </div>
+  </section>
+  <div class="grid2">
+    <div class="card">
+      <h2>For teachers</h2>
+      <ol class="steps">
+        <li><strong>Upload a PDF</strong> and click wherever an answer goes.</li>
+        <li><strong>Type the correct answer</strong> and a skill tag for each box, e.g. <em>Pythagoras</em>.</li>
+        <li><strong>Publish</strong> and paste the student link into Compass, Teams or Classroom.</li>
+        <li><strong>Open Results</strong> to see class averages, the questions students got wrong, their most common wrong answers, and each student's skills.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>For students</h2>
+      <p>Open the link from your teacher, type your name, and fill in the boxes on the worksheet. Your answers are saved on your device as you go. Press <strong>Submit</strong> when you're done.</p>
+      <p class="small muted">Accepted number formats: <code>0.5</code>, <code>1/2</code>, <code>1 1/2</code>, <code>1,000</code>, <code>$12.50</code>, <code>x = 3</code>, <code>25 cm</code>.</p>
+    </div>
+  </div>
+</main>
+<script type="module">
+  import { isConfigured, notConfiguredNotice } from './js/common.js';
+  if (!isConfigured()) notConfiguredNotice(document.getElementById('main'));
+</script>
+</body>
+</html>

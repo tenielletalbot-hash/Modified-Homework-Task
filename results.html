@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results · PDF Homework</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">÷</span>PDF Homework</a>
+  <nav><a href="builder.html">Create task</a><a href="students.html">Class lists</a><a href="results.html" class="active">Results</a></nav>
+  <span class="spacer"></span>
+  <label for="key" class="small" style="margin:0">Teacher key</label>
+  <input id="key" type="password" style="width:160px" autocomplete="current-password">
+  <button id="keyBtn" class="btn sm">Connect</button>
+  <span id="keyStatus" class="small muted"></span>
+</header>
+
+<main class="wrap" id="main" style="max-width:1300px">
+  <div class="toolbar">
+    <div class="field" style="flex:1;min-width:240px"><label for="task">Homework task</label>
+      <select id="task" disabled><option>Connect with your teacher key</option></select></div>
+    <div class="field"><label for="cls">Class</label><select id="cls"><option value="">All classes</option></select></div>
+    <div class="field"><label for="attempt">If a student submitted more than once</label>
+      <select id="attempt"><option value="latest">Use latest attempt</option><option value="first">Use first attempt</option><option value="best">Use best attempt</option></select></div>
+    <button id="refresh" class="btn">Refresh</button>
+    <button id="csv" class="btn" disabled>Download CSV</button>
+    <a id="editLink" class="btn hidden" href="#">Edit answer key</a>
+  </div>
+
+  <div class="row" style="align-items:center;margin:-.4rem 0 .8rem">
+    <span id="rosterNote" class="small muted"></span>
+    <button id="rosterBtn" class="btn sm">Load class list file…</button>
+    <input id="rosterFile" type="file" accept=".csv,text/csv" class="hidden">
+  </div>
+  <div id="msg"></div>
+  <div id="out" class="hidden">
+    <div class="tiles" id="tiles"></div>
+
+    <div class="grid2" style="margin-top:1rem;align-items:start">
+      <div class="card">
+        <h2>Skills – class % correct</h2>
+        <p class="small muted" style="margin-top:0">Weakest first. Based on the skill tags you gave each box.</p>
+        <div id="skills"></div>
+      </div>
+      <div class="card">
+        <h2>Needs attention</h2>
+        <p class="small muted" style="margin-top:0">Questions fewer than 50% of students got right, with the most common wrong answers – a quick way to spot misconceptions.</p>
+        <div id="attention"></div>
+      </div>
+    </div>
+
+    <div class="section-title"><h2 style="margin:0">Question analysis</h2></div>
+    <div class="tablewrap"><table class="data" id="qTable"></table></div>
+
+    <div class="section-title">
+      <h2 style="margin:0">Students × questions</h2>
+      <div class="legend"><span><span class="cell r">✓</span> correct</span><span><span class="cell w">✗</span> wrong</span><span><span class="cell b">–</span> blank</span><span class="muted">Hover a cell to see the student's answer</span></div>
+    </div>
+    <div class="row" style="margin-bottom:.5rem"><div class="field" style="max-width:220px;margin:0"><label for="sort">Sort students by</label>
+      <select id="sort"><option value="name">Name</option><option value="score-asc">Score (lowest first)</option><option value="score-desc">Score (highest first)</option><option value="class">Class</option></select></div></div>
+    <div class="tablewrap"><table class="data grid" id="sTable"></table></div>
+
+    <div class="section-title"><h2 style="margin:0">Students × skills</h2><span class="small muted">% of marks gained on each skill · green 80%+ · amber 50–79% · red under 50%</span></div>
+    <div class="tablewrap"><table class="data grid" id="kTable"></table></div>
+  </div>
+</main>
+
+<script type="module" src="js/results.js"></script>
+</body>
+</html>

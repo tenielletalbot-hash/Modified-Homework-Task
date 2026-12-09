@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create homework · PDF Homework</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">÷</span>PDF Homework</a>
+  <nav><a href="builder.html" class="active">Create task</a><a href="students.html">Class lists</a><a href="results.html">Results</a></nav>
+  <span class="spacer"></span>
+  <label for="key" class="small" style="margin:0">Teacher key</label>
+  <input id="key" type="password" style="width:160px" autocomplete="current-password">
+  <button id="keyBtn" class="btn sm">Connect</button>
+  <span id="keyStatus" class="small muted"></span>
+</header>
+
+<main class="wrap" id="main" style="max-width:1400px">
+  <section id="start" class="grid2">
+    <div class="card">
+      <h2>New task from a PDF</h2>
+      <p class="muted small">Pick the worksheet PDF. You'll then click on it wherever an answer goes.</p>
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a PDF">
+        <strong>Drop a PDF here</strong><br><span class="small">or click to choose a file</span>
+      </div>
+      <input id="file" type="file" accept="application/pdf,.pdf" class="hidden">
+    </div>
+    <div class="card">
+      <h2>Edit an existing task</h2>
+      <p class="muted small">Change answers, add boxes or fix the answer key. Results are re-marked with the updated key.</p>
+      <div class="field">
+        <label for="existing">Task</label>
+        <select id="existing" disabled><option>Connect with your teacher key first</option></select>
+      </div>
+      <button id="openExisting" class="btn" disabled>Open</button>
+    </div>
+  </section>
+
+  <section id="packCard" class="card" style="margin-top:1rem">
+    <h2>Import a worksheet pack</h2>
+    <p class="muted small">A worksheet pack (<code>.hwpack</code> file) holds ready-made worksheets with their answer boxes already placed. Publish as many as you like in one go.</p>
+    <button id="packBtn" class="btn">Choose a worksheet pack…</button>
+    <input id="packFile" type="file" accept=".hwpack,.json" class="hidden">
+  </section>
+
+  <section id="pack" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div><h2 id="packTitle" style="margin:0"></h2><span id="packCount" class="small muted"></span></div>
+        <button id="packClose" class="btn sm">Close pack</button>
+      </div>
+      <div class="toolbar" style="margin:1rem 0 .5rem">
+        <div class="field"><label for="packChapter">Show chapter</label><select id="packChapter"></select></div>
+        <div class="field" style="min-width:0"><label>&nbsp;</label><div class="row"><button id="packAll" class="btn sm">Select all shown</button><button id="packNone" class="btn sm">Clear selection</button></div></div>
+      </div>
+      <label class="check"><input id="pkScore" type="checkbox" checked> Show students their score after submitting</label>
+      <label class="check"><input id="pkCorrect" type="checkbox"> Also show them the correct answers</label>
+      <label class="check"><input id="pkResubmit" type="checkbox" checked> Allow students to resubmit</label>
+      <div class="row" style="margin-top:.8rem;align-items:center">
+        <button id="packPublish" class="btn primary">Publish selected</button>
+        <button id="packLinks" class="btn" disabled>Download student links (CSV)</button>
+        <span id="packProgress" class="small muted"></span>
+      </div>
+    </div>
+    <div class="tablewrap" style="margin-top:1rem;max-height:none"><table class="data" id="packTable"></table></div>
+  </section>
+
+  <section id="editor" class="builder hidden">
+    <div>
+      <div class="notice info small" id="placeHint">Click on the worksheet where an answer goes to add a box, or drag to draw one. Drag a box to move it; drag its corner to resize.</div>
+      <div id="pages" class="pages"></div>
+    </div>
+
+    <aside class="side">
+      <div class="card">
+        <h3>Selected box</h3>
+        <div id="noSel" class="muted small">No box selected. Click on the worksheet to add one.</div>
+        <div id="qEdit" class="hidden">
+          <div class="row">
+            <div class="field" style="max-width:90px"><label for="qLabel">Label</label><input id="qLabel" type="text"></div>
+            <div class="field"><label for="qType">Answer type</label>
+              <select id="qType"><option value="number">Number</option><option value="text">Text / expression</option></select></div>
+          </div>
+          <div class="field">
+            <label for="qAnswer">Correct answer</label>
+            <input id="qAnswer" type="text" autocomplete="off">
+            <div class="hint" id="answerHint"></div>
+          </div>
+          <div class="row">
+            <div class="field" id="tolField"><label for="qTol">Tolerance ±</label><input id="qTol" type="number" min="0" step="any"></div>
+            <div class="field" style="max-width:80px"><label for="qMarks">Marks</label><input id="qMarks" type="number" min="0" step="1"></div>
+          </div>
+          <div class="field">
+            <label for="qSkill">Skill / topic</label>
+            <input id="qSkill" type="text" list="skills" placeholder="e.g. Pythagoras">
+            <datalist id="skills"></datalist>
+          </div>
+          <div class="row">
+            <button id="qDelete" class="btn sm danger">Delete box</button>
+            <span class="hint">Enter in the answer field jumps to the next box.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:.5rem">
+          <h3 style="margin:0">Answer boxes <span id="qCount" class="muted"></span></h3>
+          <button id="renumber" class="btn sm" title="Sort boxes top-to-bottom and number them 1, 2, 3…">Renumber</button>
+        </div>
+        <ul id="qList" class="qlist"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Task settings</h3>
+        <div class="field"><label for="title">Title</label><input id="title" type="text" placeholder="e.g. 10MA Pythagoras HW 1"></div>
+        <div class="field"><label for="instr">Instructions for students (optional)</label><textarea id="instr" rows="2"></textarea></div>
+        <label class="check"><input id="optScore" type="checkbox" checked> Show students their score after submitting</label>
+        <label class="check"><input id="optCorrect" type="checkbox"> Also show them the correct answers</label>
+        <label class="check"><input id="optResubmit" type="checkbox" checked> Allow students to resubmit</label>
+        <div class="row" style="margin-top:.8rem">
+          <button id="publish" class="btn primary">Publish task</button>
+          <button id="changePdf" class="btn sm">Replace PDF…</button>
+        </div>
+        <div id="pubResult"></div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<script type="module" src="js/builder.js"></script>
+</body>
+</html>
