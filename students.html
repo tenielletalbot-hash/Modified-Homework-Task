@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class lists &amp; codes · PDF Homework</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  #slips { display: none; }
+  @media print {
+    body { background: #fff; }
+    .topbar, #main { display: none !important; }
+    #slips { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .slip { border: 1px dashed #999; padding: 12px 14px; break-inside: avoid; height: 47mm; font-family: system-ui, sans-serif; }
+    .slip .t { font-size: 10pt; color: #555; }
+    .slip .n { font-size: 13pt; font-weight: 700; margin: 4px 0 2px; }
+    .slip .c { font-size: 20pt; font-weight: 800; letter-spacing: .08em; font-family: ui-monospace, Menlo, Consolas, monospace; margin: 4px 0; }
+    .slip .u { font-size: 8.5pt; color: #444; word-break: break-all; }
+  }
+  .codecell { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; letter-spacing: .05em; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">÷</span>PDF Homework</a>
+  <nav><a href="builder.html">Create task</a><a href="students.html" class="active">Class lists</a><a href="results.html">Results</a></nav>
+  <span class="spacer"></span>
+  <label for="key" class="small" style="margin:0">Teacher key</label>
+  <input id="key" type="password" style="width:160px" autocomplete="current-password">
+  <button id="keyBtn" class="btn sm">Connect</button>
+  <span id="keyStatus" class="small muted"></span>
+</header>
+
+<main class="wrap" id="main">
+  <div class="notice info">
+    <strong>Student names never leave this computer.</strong> The homework site and Google Sheet only see each student's code and class.
+    The list matching codes to names is kept in this browser and in the <em>class list file</em> you download.
+  </div>
+  <div id="backupWarn" class="notice warn hidden">
+    You have changes that aren't in a downloaded class list file yet. <button id="backupNow" class="btn sm">Download class list file</button>
+    Keep the file somewhere safe (e.g. your school OneDrive). Without it, results show codes instead of names.
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Add a class</h2>
+      <div class="field"><label for="newClass">Class name</label><input id="newClass" type="text" placeholder="e.g. 10MA1"></div>
+      <div class="field"><label for="names">Student names, one per line</label>
+        <textarea id="names" rows="8" placeholder="Ava Nguyen&#10;Liam Smith&#10;…"></textarea>
+        <div class="hint">Paste straight from a spreadsheet or Compass class list. Names stay on this computer; only the new codes are sent.</div></div>
+      <button id="create" class="btn primary">Create codes</button>
+      <div id="createMsg"></div>
+    </section>
+
+    <section class="card">
+      <h2>Class list file</h2>
+      <p class="small muted" style="margin-top:0">Download a backup after making changes. Load it on another computer to see names there too.</p>
+      <div class="row" style="align-items:center">
+        <button id="download" class="btn">Download class list file</button>
+        <button id="loadBtn" class="btn">Load class list file…</button>
+        <input id="loadFile" type="file" accept=".csv,text/csv" class="hidden">
+      </div>
+      <p class="small" id="summary"></p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:1rem 0">
+      <h3>On a shared computer?</h3>
+      <p class="small muted">Remove the class list from this browser when you're done. Download the file first.</p>
+      <button id="forget" class="btn danger sm">Remove class list from this computer</button>
+    </section>
+  </div>
+
+  <div class="section-title">
+    <h2 style="margin:0">Students</h2>
+    <div class="row" style="align-items:flex-end">
+      <div class="field" style="margin:0;min-width:160px"><label for="filter">Class</label><select id="filter"><option value="">All classes</option></select></div>
+      <button id="print" class="btn">Print code slips</button>
+    </div>
+  </div>
+  <div id="serverNote" class="small muted" style="margin-bottom:.5rem"></div>
+  <div class="tablewrap"><table class="data" id="table"></table></div>
+</main>
+
+<div id="slips"></div>
+<script type="module" src="js/students.js"></script>
+</body>
+</html>
